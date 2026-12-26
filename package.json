@@ -1,0 +1,16 @@
+{
+  "name": "llm-prompt-pii-guard-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: scan prompt templates, RAG documents and AI instruction files for PII, secrets, Trojan-Source Unicode and prompt injection; emit SARIF 2.1.0 and gate CI by severity.",
+  "main": "dist/action.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "ajv": "^8",
+    "esbuild": "0.28.2"
+  }
+}

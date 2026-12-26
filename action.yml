@@ -1,0 +1,49 @@
+name: 'LLM Prompt, RAG PII & Trojan-Source Security Guard'
+description: 'Scan prompts, RAG docs and AI instruction files for PII, secrets, Trojan-Source Unicode and prompt injection; SARIF.'
+author: 'matkang'
+branding:
+  icon: 'shield'
+  color: 'purple'
+inputs:
+  path:
+    description: 'File or directory to scan recursively for prompt templates, RAG documents and AI instruction files (.md, .txt, .prompt, .json, .yaml, .yml, .cursorrules, AGENTS.md, CLAUDE.md, SKILL.md), relative to the workspace.'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Minimum severity that fails the job: "high", "medium", "low", or "none" to only report.'
+    required: false
+    default: 'high'
+  sarif-file:
+    description: 'File path for the SARIF 2.1.0 report that can be uploaded to GitHub code scanning. Set to "none" to disable.'
+    required: false
+    default: 'llm-prompt-guard.sarif'
+  check-emails:
+    description: 'Whether to report email addresses as PII ("true" or "false"). Default "false" avoids noise from public author or maintainer emails in READMEs.'
+    required: false
+    default: 'false'
+  ignore-rules:
+    description: 'Optional comma-separated rule IDs to ignore (for example "LLM010, LLM028").'
+    required: false
+    default: ''
+  exclude-paths:
+    description: 'Optional comma- or newline-separated glob patterns to exclude from scanning (for example "tests/fixtures/**, examples/").'
+    required: false
+    default: ''
+outputs:
+  total-findings:
+    description: 'Total number of findings after applying ignore-rules.'
+  high-count:
+    description: 'Number of high severity findings.'
+  medium-count:
+    description: 'Number of medium severity findings.'
+  low-count:
+    description: 'Number of low severity findings.'
+  files-scanned:
+    description: 'Number of prompt, RAG and AI instruction files scanned.'
+  sarif-file:
+    description: 'Path of the generated SARIF report, relative to the workspace (empty when disabled).'
+  passed:
+    description: 'true when no finding is at or above the fail-on severity, otherwise false.'
+runs:
+  using: 'node24'
+  main: 'dist/action.cjs'
